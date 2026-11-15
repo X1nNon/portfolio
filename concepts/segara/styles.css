@@ -67,7 +67,7 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 /* шапка прилипает, поэтому якоря останавливаются ниже неё */
-section[id] { scroll-margin-top: 92px; }
+section[id] { scroll-margin-top: 104px; }
 .shell { width: min(1280px, calc(100% - 112px)); margin-inline: auto; }
 .skip-link { position: absolute; z-index: 30; inset: 8px auto auto 8px; padding: .5rem 1rem; background: var(--paper); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
@@ -98,8 +98,10 @@ section[id] { scroll-margin-top: 92px; }
   font-size: .92rem;
 }
 .nav a:hover { text-decoration: underline; }
-.header-phone { justify-self: end; }
-.menu-btn, .nav .nav-phone { display: none; }
+.header-phones { display: grid; justify-self: end; gap: 6px; padding-block: 8px; }
+.header-phones .phone-chip-sm { min-height: 32px; font-size: .95rem; }
+.header-phones .phone-chip-sm .ico { width: 32px; padding: 8px; }
+.menu-btn { display: none; }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
@@ -558,7 +560,6 @@ form .button { justify-self: start; }
     background: var(--paper);
   }
   .js .nav a { padding: 13px 0; border-top: 1px solid var(--line); font-size: 1.1rem; }
-  .js .nav .nav-phone { display: inline-flex; justify-self: start; margin-top: 12px; padding: 0; border-top: 0; font-size: 1.1rem; }
   /* указателю районов нужна вся ширина, иначе длинные названия не помещаются в клетки */
   .contacts { grid-template-columns: minmax(0, 1fr); }
 }
@@ -611,7 +612,11 @@ form .button { justify-self: start; }
   .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .header-phone { display: none; }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; padding-top: 10px; gap: 10px; }
+  .header-phones { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0 0 10px; }
+  .header-phone { flex: 1 0 auto; justify-content: center; }
+  .menu-btn { grid-column: 2; grid-row: 1; }
+  section[id] { scroll-margin-top: 148px; }
   .hero h1 { font-size: clamp(2.2rem, 10.1vw, 3.8rem); }
   .machine { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { grid-template-columns: minmax(0, 1fr); }
