@@ -2,6 +2,8 @@ const form = document.querySelector("#road-form");
 const length = document.querySelector("#length");
 const width = document.querySelector("#width");
 const locationField = document.querySelector("#location");
+const serviceField = document.querySelector("#service");
+const notesField = document.querySelector("#work-notes");
 const conditionField = document.querySelector("#condition");
 const area = document.querySelector("#area");
 const areaLine = document.querySelector("#area-line");
@@ -33,6 +35,13 @@ useScenario.addEventListener("click", () => {
   conditionField.value = map.dataset.active;
   clearMessage();
 });
+
+for (const link of document.querySelectorAll(".service-list [data-service]")) {
+  link.addEventListener("click", () => {
+    serviceField.value = link.dataset.service;
+    clearMessage();
+  });
+}
 
 function clearMessage() {
   message.hidden = true;
@@ -76,14 +85,15 @@ form.addEventListener("submit", (event) => {
     return;
   }
   const location = locationField.value.trim();
-  const text = ["Здравствуйте! Хочу узнать стоимость дороги из асфальтовой крошки."];
+  const text = ["Здравствуйте! Прошу рассчитать стоимость работ.", "Вид работ: " + serviceField.selectedOptions[0].textContent + "."];
   if (location) text.push("Посёлок или адрес: " + location);
   if (conditionField.value) {
-    text.push("Состояние проезда: " + conditionField.selectedOptions[0].textContent.toLowerCase() + ".");
+    text.push("Сейчас на участке: " + conditionField.selectedOptions[0].textContent.toLowerCase() + ".");
   }
   if (meters !== null) text.push("Длина " + format.format(meters) + " м.");
   if (cross !== null) text.push("Ширина " + format.format(cross) + " м.");
   if (surface !== null) text.push("Ориентировочная площадь " + format.format(surface) + " м².");
+  if (notesField.value.trim()) text.push(notesField.value.trim());
   messageText.value = text.join("\n");
   // «?&body=» понимают и iPhone, и Android
   smsLink.href = "sms:+79213719004?&body=" + encodeURIComponent(messageText.value);
