@@ -15,6 +15,7 @@ const messageText = document.querySelector("#message-text");
 const copyButton = document.querySelector("#copy-message");
 const copyStatus = document.querySelector("#copy-status");
 const smsLink = document.querySelector("#sms-message");
+const maxShare = document.querySelector("#max-share");
 const format = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 4 });
 const map = document.querySelector(".map-plate");
 const pins = map.querySelectorAll(".pin");
@@ -96,7 +97,9 @@ form.addEventListener("submit", (event) => {
   if (notesField.value.trim()) text.push(notesField.value.trim());
   messageText.value = text.join("\n");
   // «?&body=» понимают и iPhone, и Android
-  smsLink.href = "sms:+79213719004?&body=" + encodeURIComponent(messageText.value);
+  const encodedMessage = encodeURIComponent(messageText.value);
+  smsLink.href = "sms:+79213719004?&body=" + encodedMessage;
+  maxShare.href = "https://max.ru/:share?text=" + encodedMessage;
   message.hidden = false;
   copyStatus.textContent = "";
   messageText.focus();
