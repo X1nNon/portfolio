@@ -41,7 +41,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=direct-max" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -71,6 +71,7 @@
         <div class="hero-actions">
           <a class="button" href="#atlas">Разобрать свой проезд <span class="button-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 256 256"><use href="assets/icons.svg#i-arrow-down-right-bold"></use></svg></span></a>
           <a class="phone-chip" href="tel:+79213719004"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><use href="assets/icons.svg#i-phone-fill"></use></svg><span>+7 921 371-90-04</span></a>
+          <a class="button button-secondary" href="https://max.ru/u/f9LHodD0cOKDk2X-lyQOoZgDKBsqH_BD2f-hH3U0FqIHevAdpu7JQzNlA6c">Написать в MAX</a>
         </div>
       </div>
       <figure class="hero-figure">
@@ -252,15 +253,15 @@
           </label>
           <button type="submit" class="button">Подготовить сообщение <span class="button-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 256 256"><use href="assets/icons.svg#i-arrow-down-right-bold"></use></svg></span></button>
           <div class="message" id="message" hidden>
-            <label for="message-text">Текст для подрядчика</label>
+            <label for="message-text">Сообщение для Сергея</label>
             <textarea id="message-text" rows="6" readonly></textarea>
             <div class="message-actions">
-              <a class="button" id="max-share" href="https://max.ru/:share" target="_blank" rel="noopener noreferrer">Выбрать чат в MAX</a>
-              <button type="button" class="button button-secondary" id="copy-message">Скопировать текст</button>
-              <a class="button button-secondary sms-link" id="sms-message" href="sms:+79213719004">Отправить по SMS</a>
+              <button type="button" class="button" id="copy-message">Скопировать и открыть MAX</button>
+              <a class="button" id="estimate-chat" href="https://max.ru/u/f9LHodD0cOKDk2X-lyQOoZgDKBsqH_BD2f-hH3U0FqIHevAdpu7JQzNlA6c" hidden>Открыть чат с Сергеем</a>
+              <a class="button button-secondary" href="tel:+79213719004">Позвонить</a>
             </div>
             <p id="copy-status" role="status"></p>
-            <p class="message-hint">Уже общались с нами в MAX? Выберите нашу переписку и подтвердите отправку. Для первого обращения можно отправить SMS на +7 921 371-90-04.</p>
+            <p>В чате с Сергеем нажмите «Вставить» и отправьте заявку. Туда же можно приложить фото участка.</p>
           </div>
         </form>
       </div>
@@ -274,14 +275,14 @@
           <div class="measure measure-width"><span id="measure-width">Ширина</span></div>
         </div>
         <p class="result-note">Расчёт для участка одинаковой ширины. Например, 100 × 4 м = 400 м².</p>
-        <p class="estimate-explainer"><strong>От чего зависит смета</strong><br>От состояния основания, площади, объёма подготовки и доставки материала. К сообщению можно приложить фотографии в мессенджере.</p>
+        <p class="estimate-explainer"><strong>От чего зависит смета</strong><br>От состояния основания, площади, объёма подготовки и доставки материала.</p>
       </div>
     </section>
 
     <section class="fleet shell" id="fleet" aria-labelledby="fleet-title">
       <div class="fleet-head">
         <h2 id="fleet-title">Техника в аренду</h2>
-        <p>Чтобы заказать технику, позвоните и расскажите задачу, адрес и дату.</p>
+        <p>Чтобы заказать технику, укажите задачу, адрес и дату. Можно позвонить или <a href="https://max.ru/u/f9LHodD0cOKDk2X-lyQOoZgDKBsqH_BD2f-hH3U0FqIHevAdpu7JQzNlA6c">написать Сергею в MAX</a>.</p>
         <div class="phone-row"><a class="phone-chip" href="tel:+79213719004"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><use href="assets/icons.svg#i-phone-fill"></use></svg><span>+7 921 371-90-04</span></a><a class="phone-chip" href="tel:+79602377388"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><use href="assets/icons.svg#i-phone-fill"></use></svg><span>+7 960 237-73-88</span></a></div>
       </div>
       <div class="fleet-grid">
@@ -335,7 +336,8 @@
           <li><a class="phone-chip phone-chip-xl" href="tel:+79602377388"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><use href="assets/icons.svg#i-phone-fill"></use></svg><span>+7 960 237-73-88</span></a></li>
         </ul>
         <p class="contacts-lead">Звоните на любой номер, чтобы обсудить работы на участке или аренду техники.</p>
-        <p class="contacts-lead"><a href="https://max.ru/id471905985464_biz" target="_blank" rel="noopener noreferrer">Канал «Сегара» в MAX</a></p>
+        <p class="contacts-lead"><a class="button" href="https://max.ru/u/f9LHodD0cOKDk2X-lyQOoZgDKBsqH_BD2f-hH3U0FqIHevAdpu7JQzNlA6c">Написать Сергею в MAX</a></p>
+        <p class="contacts-lead"><a href="https://max.ru/id471905985464_biz" target="_blank" rel="noopener noreferrer">Подписаться на канал «Сегара» в MAX</a></p>
         <h3>Что подготовить к звонку</h3>
         <ol class="prep" role="list">
           <li>Посёлок или адрес.</li>
