@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>AURUM — hair atelier на Патриарших · стрижки, окрашивание, уход</title>
-  <meta name="description" content="Приватный салон красоты в центре Москвы: авторские стрижки, Airtouch и балаяж, уход и вечерние образы. Одно кресло — один гость. Онлайн-запись.">
+  <title>AURUM — демо сайта салона красоты</title>
+  <meta name="description" content="Концепт сайта салона красоты с тестовой записью без отправки данных.">
   <meta name="theme-color" content="#0b0907">
   <meta name="format-detection" content="telephone=no">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="AURUM — hair atelier на Патриарших">
-  <meta property="og:description" content="Авторские стрижки, сложное окрашивание и уход в приватном формате.">
+  <meta property="og:title" content="AURUM — демо сайта салона красоты">
+  <meta property="og:description" content="Концепт сайта салона красоты с тестовой записью без отправки данных.">
   <!-- Для соцсетей нужен абсолютный адрес: замените на https://ваш-домен/assets/img/og-cover.jpg -->
   <meta property="og:image" content="assets/img/og-cover.jpg">
 
@@ -37,32 +37,8 @@
       }, 8000);
     })(document.documentElement);
   </script>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=aurum-demo-1" defer></script>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HairSalon",
-    "name": "AURUM hair atelier",
-    "image": "assets/img/og-cover.jpg",
-    "telephone": "+7-495-120-45-45",
-    "email": "hello@aurum-atelier.ru",
-    "priceRange": "₽₽₽₽",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Малая Бронная, 15",
-      "addressLocality": "Москва",
-      "addressCountry": "RU"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 55.7629, "longitude": 37.5935 },
-    "openingHoursSpecification": [{
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      "opens": "10:00",
-      "closes": "22:00"
-    }]
-  }
-  </script>
 </head>
 
 <body>
@@ -131,7 +107,6 @@
       </nav>
 
       <div class="header__actions">
-        <a class="header__phone" href="tel:+74951204545">+7 (495) 120-45-45</a>
         <a class="btn btn--gold btn--sm header__cta" href="#booking"><span>Записаться</span></a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">
           <span></span><span></span>
@@ -156,13 +131,7 @@
         </ol>
       </nav>
       <div class="menu__footer">
-        <a class="menu__phone" href="tel:+74951204545">+7 (495) 120-45-45</a>
-        <p class="menu__meta">Малая Бронная, 15 · ежедневно 10:00–22:00</p>
-        <div class="socials">
-          <a class="socials__link" href="#">Telegram</a>
-          <a class="socials__link" href="#">WhatsApp</a>
-          <a class="socials__link" href="#">VK</a>
-        </div>
+        <p class="menu__meta">Концепт сайта салона</p>
       </div>
     </div>
   </div>
@@ -180,11 +149,11 @@
       <div class="hero__shade" aria-hidden="true"></div>
 
       <div class="hero__content container">
-        <p class="hero__eyebrow" data-hero style="--d:.15s"><span class="hero__eyebrow-line" aria-hidden="true"></span>Hair atelier · Патриаршие пруды</p>
+        <p class="hero__eyebrow" data-hero style="--d:.15s"><span class="hero__eyebrow-line" aria-hidden="true"></span>Концепт сайта · демо салона</p>
         <h1 class="hero__title" data-split>Искусство <br><em>безупречных</em> <br>волос</h1>
         <p class="hero__lead" data-hero style="--d:.9s">Авторские стрижки, сложное окрашивание и уход в приватном формате. Одно кресло, один гость — и всё внимание мастера.</p>
         <div class="hero__actions" data-hero style="--d:1.05s">
-          <a class="btn btn--gold btn--lg" href="#booking"><span>Записаться на визит</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--gold btn--lg" href="#booking"><span>Попробовать демозапись</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost btn--lg" href="#services"><span>Услуги и цены</span></a>
         </div>
       </div>
@@ -729,23 +698,9 @@
       <div class="container booking__grid">
         <div class="booking__intro">
           <p class="eyebrow" data-reveal><span class="eyebrow__num">06</span>Запись</p>
-          <h2 class="h2" data-split>Запишитесь <em>на визит</em></h2>
-          <p class="lead" data-reveal>Оставьте заявку — администратор перезвонит в течение 15 минут, уточнит детали и подберёт удобное время.</p>
+          <h2 class="h2" data-split>Попробуйте <em>демозапись</em></h2>
+          <p class="lead" data-reveal>Выберите услугу, мастера, дату и время. Это демо: запись не создаётся, телефон и имя не нужны.</p>
 
-          <ul class="booking__contacts" data-stagger=".08">
-            <li data-reveal>
-              <span class="booking__label">Телефон</span>
-              <a class="booking__value" href="tel:+74951204545">+7 (495) 120-45-45</a>
-            </li>
-            <li data-reveal>
-              <span class="booking__label">Мессенджеры</span>
-              <span class="booking__value booking__links"><a href="#">Telegram</a><a href="#">WhatsApp</a></span>
-            </li>
-            <li data-reveal>
-              <span class="booking__label">Часы работы</span>
-              <span class="booking__value">Ежедневно, 10:00–22:00</span>
-            </li>
-          </ul>
 
           <!-- Сертификат: свёрнут в одну строку, подробности — по клику -->
           <div class="gift-teaser" data-reveal>
@@ -770,22 +725,7 @@
         </div>
 
         <div class="booking__card" data-reveal>
-          <form class="form" id="booking-form" data-offset="110" novalidate>
-            <div class="form__row">
-              <div class="field">
-                <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required maxlength="60" aria-describedby="err-name">
-                <label class="field__label" for="f-name">Ваше имя</label>
-                <span class="field__line" aria-hidden="true"></span>
-                <p class="field__error" id="err-name" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required aria-describedby="err-phone">
-                <label class="field__label" for="f-phone">Телефон</label>
-                <span class="field__line" aria-hidden="true"></span>
-                <p class="field__error" id="err-phone" aria-live="polite"></p>
-              </div>
-            </div>
-
+          <div class="form" id="booking-form" data-offset="110" role="group" aria-label="Демонстрационная запись">
             <fieldset class="choice">
               <legend class="choice__legend">Услуга</legend>
               <div class="chips">
@@ -826,36 +766,22 @@
               </div>
             </fieldset>
 
-            <div class="field">
-              <textarea class="field__input field__textarea" id="f-comment" name="comment" rows="1" placeholder=" " maxlength="500"></textarea>
-              <label class="field__label" for="f-comment">Комментарий или пожелания</label>
-              <span class="field__line" aria-hidden="true"></span>
-            </div>
-
-            <div class="consent">
-              <label class="check">
-                <input type="checkbox" name="consent" id="f-consent" required aria-describedby="err-consent">
-                <span class="check__box" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-                <span class="check__text">Соглашаюсь на обработку персональных данных в соответствии с <a href="#">политикой конфиденциальности</a></span>
-              </label>
-              <p class="field__error" id="err-consent" aria-live="polite"></p>
-            </div>
-
-            <button class="btn btn--gold btn--lg btn--block form__submit" type="submit">
-              <span class="btn__label">Отправить заявку</span>
-              <span class="btn__spinner" aria-hidden="true"></span>
+            <button class="btn btn--gold btn--lg btn--block form__submit" type="button" disabled>
+              <span class="btn__label">Посмотреть демозапись</span>
             </button>
-            <p class="form__note">Перезвоним в течение 15 минут в часы работы салона. Предоплата не нужна.</p>
-          </form>
+            <p class="form__note">Это только пример. Данные не отправляются, время не бронируется.</p>
+            <noscript><p class="form__note">Для просмотра демозаписи нужен JavaScript.</p></noscript>
+          </div>
 
           <div class="form-success" id="form-success" hidden tabindex="-1">
             <svg class="form-success__icon" viewBox="0 0 88 88" aria-hidden="true">
               <circle cx="44" cy="44" r="42" pathLength="1"/>
               <path d="M28 45.5l11 11L61 33" pathLength="1"/>
             </svg>
-            <h3 class="form-success__title">Заявка принята</h3>
-            <p class="form-success__text">Спасибо, <span data-success-name></span>! Администратор перезвонит на <span class="nowrap" data-success-phone></span> в течение 15 минут, чтобы подтвердить время.</p>
-            <button class="btn btn--ghost" type="button" data-form-again><span>Отправить ещё одну заявку</span></button>
+            <h3 class="form-success__title">Вот как выглядит запись</h3>
+            <p class="form-success__text" data-demo-summary></p>
+            <p class="form-success__text">Это демо. Ничего не отправлено и не забронировано.</p>
+            <button class="btn btn--ghost" type="button" data-form-again><span>Попробовать ещё раз</span></button>
           </div>
         </div>
       </div>
@@ -867,8 +793,7 @@
         <div class="faq__head">
           <p class="eyebrow" data-reveal><span class="eyebrow__num">07</span>Вопросы</p>
           <h2 class="h2" data-split>Частые <em>вопросы</em></h2>
-          <p class="faq__text" data-reveal>Не нашли ответ? Напишите нам — администратор ответит в течение пары минут.</p>
-          <a class="link-arrow" href="#" data-reveal><span>Написать в Telegram</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+          <p class="faq__text" data-reveal>Это пример раздела вопросов для сайта салона.</p>
         </div>
 
         <div class="accordion" data-stagger=".06">
@@ -890,7 +815,7 @@
           </div>
           <div class="acc-item" data-reveal>
             <h3 class="acc-item__h"><button class="acc-btn" type="button" id="faq-q5" aria-controls="faq-a5" aria-expanded="false"><span>Есть ли парковка?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
-            <div class="acc-panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Да, у салона есть гостевая парковка. Назовите номер автомобиля при записи — мы заранее оформим пропуск.</p></div></div>
+            <div class="acc-panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Да, у салона есть гостевая парковка. Этот ответ приведён для примера.</p></div></div>
           </div>
           <div class="acc-item" data-reveal>
             <h3 class="acc-item__h"><button class="acc-btn" type="button" id="faq-q6" aria-controls="faq-a6" aria-expanded="false"><span>Как можно оплатить?</span><span class="acc-icon" aria-hidden="true"></span></button></h3>
@@ -901,44 +826,26 @@
     </section>
 
     <!-- ============ КОНТАКТЫ ============ -->
-    <!-- Адрес, телефон и координаты — заглушки. Замените на реальные данные салона. -->
     <section class="contacts section" id="contacts">
       <div class="container contacts__grid">
         <div class="contacts__info">
           <p class="eyebrow" data-reveal><span class="eyebrow__num">08</span>Контакты</p>
-          <h2 class="h2" data-split>Ждём вас на <em>Патриарших</em></h2>
+          <h2 class="h2" data-split>Как выглядят <em>контакты</em></h2>
 
           <dl class="contacts__list" data-stagger=".08">
             <div data-reveal>
               <dt>Адрес</dt>
-              <dd>Москва, ул. Малая Бронная, 15<small>2 минуты пешком от Патриарших прудов</small></dd>
+              <dd>Вымышленный салон<small>Адрес и контакты не указаны</small></dd>
             </div>
             <div data-reveal>
               <dt>Часы работы</dt>
               <dd>Ежедневно, 10:00–22:00</dd>
             </div>
-            <div data-reveal>
-              <dt>Телефон</dt>
-              <dd><a href="tel:+74951204545">+7 (495) 120-45-45</a></dd>
-            </div>
-            <div data-reveal>
-              <dt>Почта</dt>
-              <dd><a href="mailto:hello@aurum-atelier.ru">hello@aurum-atelier.ru</a></dd>
-            </div>
           </dl>
 
-          <div class="contacts__actions" data-reveal>
-            <a class="btn btn--gold" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%91%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%2015" target="_blank" rel="noopener"><span>Построить маршрут</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
-            <div class="socials">
-              <a class="socials__link" href="#">Telegram</a>
-              <a class="socials__link" href="#">WhatsApp</a>
-              <a class="socials__link" href="#">VK</a>
-            </div>
-          </div>
         </div>
 
         <div class="map" data-reveal="clip">
-          <iframe class="map__frame" data-src="https://yandex.ru/map-widget/v1/?ll=37.5935%2C55.7629&amp;z=16" title="AURUM на карте" tabindex="-1" aria-hidden="true"></iframe>
           <span class="map__pin" aria-hidden="true">
             <span class="map__pin-ring"></span>
             <span class="map__pin-ring"></span>
@@ -946,11 +853,8 @@
           </span>
           <div class="map__card">
             <strong>AURUM hair atelier</strong>
-            <span>Малая Бронная, 15</span>
+            <span>Демо проекта</span>
           </div>
-          <a class="map__link" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%9C%D0%B0%D0%BB%D0%B0%D1%8F%20%D0%91%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%2015" target="_blank" rel="noopener">
-            <span>Открыть в Яндекс Картах</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
-          </a>
         </div>
       </div>
     </section>
@@ -981,18 +885,11 @@
 
         <div class="footer__col">
           <p class="footer__title">Контакты</p>
-          <a href="tel:+74951204545">+7 (495) 120-45-45</a>
-          <a href="mailto:hello@aurum-atelier.ru">hello@aurum-atelier.ru</a>
-          <span>Малая Бронная, 15</span>
+          <span>Демо проекта</span>
           <span>Ежедневно, 10:00–22:00</span>
         </div>
 
-        <div class="footer__col">
-          <p class="footer__title">Соцсети</p>
-          <a href="#">Telegram</a>
-          <a href="#">WhatsApp</a>
-          <a href="#">VK</a>
-        </div>
+
       </div>
 
       <p class="footer__big" aria-hidden="true">AURUM</p>
@@ -1007,8 +904,7 @@
 
   <!-- Кнопка записи на телефонах -->
   <div class="mobile-cta" id="mobile-cta">
-    <a class="mobile-cta__call" href="tel:+74951204545" aria-label="Позвонить в салон"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
-    <a class="btn btn--gold mobile-cta__book" href="#booking"><span>Записаться онлайн</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--gold mobile-cta__book" href="#booking"><span>Попробовать демозапись</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </body>
 </html>

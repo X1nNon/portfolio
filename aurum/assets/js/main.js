@@ -1,7 +1,7 @@
 /* ==========================================================================
    AURUM — hair atelier · скрипты лендинга
    Без зависимостей: плавный скролл, прелоадер, появление блоков, меню,
-   табы прайса, слайдер отзывов, аккордеон и форма с маской телефона.
+   табы прайса, слайдер отзывов, аккордеон и локальная демозапись.
    ========================================================================== */
 (() => {
   'use strict';
@@ -713,156 +713,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     Маска телефона: +7 (___) ___-__-__
-     Понимает ввод с 8 и +7, вставку из буфера, автозаполнение,
-     удаление через скобки и дефисы.
-     ------------------------------------------------------------------------ */
-  function createPhoneMask(input) {
-    const PREFIX = '+7 (';
-    let digits = '';
-
-    const format = (d) => {
-      let out = PREFIX + d.slice(0, 3);
-      if (d.length > 3) out += `) ${d.slice(3, 6)}`;
-      if (d.length > 6) out += `-${d.slice(6, 8)}`;
-      if (d.length > 8) out += `-${d.slice(8, 10)}`;
-      return out;
-    };
-
-    // Позиция курсора сразу после n-й цифры номера (код страны не считаем)
-    const caretFor = (value, n) => {
-      if (n <= 0) return PREFIX.length;
-      let seen = 0;
-      for (let i = 2; i < value.length; i += 1) {
-        if (/\d/.test(value[i])) {
-          seen += 1;
-          if (seen === n) return i + 1;
-        }
-      }
-      return value.length;
-    };
-
-    // Сколько цифр номера стоит левее позиции pos
-    const digitsBefore = (value, pos) => {
-      const count = value.slice(0, pos).replace(/\D/g, '').length;
-      return Math.max(0, count - (value.startsWith('+7') && pos >= 2 ? 1 : 0));
-    };
-
-    const render = (next, caretDigits) => {
-      digits = next.slice(0, 10);
-      const value = format(digits);
-      input.value = value;
-      if (document.activeElement === input) {
-        const pos = caretFor(value, clamp(caretDigits, 0, digits.length));
-        input.setSelectionRange(pos, pos);
-      }
-    };
-
-    const parse = (raw, caret) => {
-      const hasPrefix = /^\s*\+\s*7/.test(raw);
-      let d = raw.replace(/\D/g, '');
-      let before = raw.slice(0, caret).replace(/\D/g, '').length;
-      if (hasPrefix) {
-        d = d.slice(1);
-        before -= 1;
-      } else if (d.length === 11 && /^[78]/.test(d)) {
-        d = d.slice(1);
-        before -= 1;
-      }
-      // Первая набранная «8» или «7» — это код страны, а не номер
-      if ((!digits || !hasPrefix) && d.length === 1 && /^[78]/.test(d)) {
-        d = '';
-        before = 0;
-      }
-      return { d: d.slice(0, 10), before: clamp(before, 0, 10) };
-    };
-
-    input.addEventListener('focus', () => {
-      if (!input.value) render('', 0);
-      requestAnimationFrame(() => {
-        if (document.activeElement !== input) return;
-        if ((input.selectionStart ?? 0) < PREFIX.length) {
-          input.setSelectionRange(input.value.length, input.value.length);
-        }
-      });
-    });
-
-    input.addEventListener('blur', () => {
-      if (!digits) input.value = '';
-    });
-
-    input.addEventListener('input', () => {
-      const { d, before } = parse(input.value, input.selectionStart ?? input.value.length);
-      render(d, before);
-    });
-
-    input.addEventListener('keydown', (e) => {
-      if (e.key !== 'Backspace' && e.key !== 'Delete') return;
-      const { selectionStart: s, selectionEnd: end, value } = input;
-      if (s == null || s !== end) return;
-
-      if (e.key === 'Backspace') {
-        if (s <= PREFIX.length) {
-          if (digits) e.preventDefault();
-          return;
-        }
-        if (/\d/.test(value[s - 1])) return;
-        // Слева скобка или дефис — удаляем ближайшую цифру перед ними
-        e.preventDefault();
-        const idx = digitsBefore(value, s) - 1;
-        if (idx >= 0) render(digits.slice(0, idx) + digits.slice(idx + 1), idx);
-      } else {
-        if (s >= value.length) return;
-        if (s >= PREFIX.length && /\d/.test(value[s])) return;
-        e.preventDefault();
-        const idx = digitsBefore(value, Math.max(s, PREFIX.length));
-        if (idx < digits.length) render(digits.slice(0, idx) + digits.slice(idx + 1), idx);
-      }
-    });
-
-    input.addEventListener('paste', (e) => {
-      const text = e.clipboardData ? e.clipboardData.getData('text') : '';
-      if (!text) return;
-      e.preventDefault();
-      let d = text.replace(/\D/g, '');
-      if (d.length === 11 && /^[78]/.test(d)) d = d.slice(1);
-      const value = input.value || PREFIX;
-      const a = digitsBefore(value, input.selectionStart ?? value.length);
-      const b = digitsBefore(value, input.selectionEnd ?? value.length);
-      if (d.length >= 10) render(d, 10);
-      else render(digits.slice(0, a) + d + digits.slice(b), a + d.length);
-    });
-
-    // Браузер мог восстановить значение после перезагрузки
-    if (input.value) {
-      const { d } = parse(input.value, input.value.length);
-      digits = d.slice(0, 10);
-      input.value = digits ? format(digits) : '';
-    }
-
-    return {
-      get digits() {
-        return digits;
-      },
-      reset() {
-        digits = '';
-        input.value = '';
-      },
-    };
-  }
-
-  /* ------------------------------------------------------------------------
-     Отправка заявки.
-     Сейчас это заглушка без бэкенда: имитирует запрос и выводит данные
-     в консоль. Для боевого режима замените тело на fetch к своему API,
-     Telegram-боту или CRM и верните Promise.
-     ------------------------------------------------------------------------ */
-  function sendBooking(payload) {
-    console.info('[AURUM] Новая заявка:', payload);
-    return new Promise((resolve) => setTimeout(resolve, 1300));
-  }
-
-  /* ------------------------------------------------------------------------
      Форма записи
      ------------------------------------------------------------------------ */
   function buildDays(container) {
@@ -1104,71 +954,13 @@
     const card = formEl.closest('.booking__card');
     const successEl = $('#form-success');
     const submitBtn = $('.form__submit', formEl);
-    const note = $('.form__note', formEl);
-    const noteText = note ? note.textContent : '';
-    const nameInput = $('#f-name');
-    const phoneInput = $('#f-phone');
-    const consentInput = $('#f-consent');
     const masterSelect = $('#f-master');
-    const comment = $('#f-comment');
     const days = $('#days');
 
+    if (!successEl || !submitBtn) return null;
     if (days) buildDays(days);
-    const phone = createPhoneMask(phoneInput);
     const masterField = masterSelect ? masterSelect.closest('[data-select]') : null;
     if (masterField) safe('master select', () => enhanceSelect(masterField));
-
-    const autosize = () => {
-      comment.style.height = 'auto';
-      comment.style.height = `${comment.scrollHeight + 1}px`;
-    };
-    comment.addEventListener('input', autosize);
-
-    const fields = {
-      name: { input: nameInput, box: nameInput.closest('.field'), error: $('#err-name') },
-      phone: { input: phoneInput, box: phoneInput.closest('.field'), error: $('#err-phone') },
-      consent: { input: consentInput, box: consentInput.closest('.consent'), error: $('#err-consent') },
-    };
-
-    const rules = {
-      name() {
-        const v = nameInput.value.trim();
-        if (!v) return 'Как к вам обращаться?';
-        if (v.length < 2) return 'Имя слишком короткое';
-        if (!/^[a-zа-яё\s'’-]+$/i.test(v)) return 'Используйте, пожалуйста, только буквы';
-        return '';
-      },
-      phone() {
-        const d = phone.digits;
-        if (!d) return 'Укажите телефон, чтобы мы могли перезвонить';
-        if (d.length < 10) return 'Номер неполный — нужно 10 цифр после +7';
-        if (!/^[3489]/.test(d)) return 'Проверьте код оператора или города';
-        return '';
-      },
-      consent() {
-        return consentInput.checked ? '' : 'Нужно ваше согласие на обработку данных';
-      },
-    };
-
-    const check = (name) => {
-      const f = fields[name];
-      const message = rules[name]();
-      if (message) f.error.textContent = message;
-      f.box.classList.toggle('is-invalid', Boolean(message));
-      if (name !== 'consent') f.box.classList.toggle('is-valid', !message);
-      f.input.setAttribute('aria-invalid', String(Boolean(message)));
-      return !message;
-    };
-
-    const isInvalid = (name) => fields[name].box.classList.contains('is-invalid');
-
-    nameInput.addEventListener('blur', () => { if (nameInput.value.trim()) check('name'); });
-    nameInput.addEventListener('input', () => { if (isInvalid('name')) check('name'); });
-    phoneInput.addEventListener('blur', () => { if (phone.digits) check('phone'); });
-    phoneInput.addEventListener('input', () => {
-      if (isInvalid('phone') || phone.digits.length === 10) check('phone');
-    });
-    consentInput.addEventListener('change', () => { if (isInvalid('consent')) check('consent'); });
 
     const pulse = (el) => {
       if (!el) return;
@@ -1178,83 +970,29 @@
       setTimeout(() => el.classList.remove('is-pulse'), 1000);
     };
 
-    const setLoading = (on) => {
-      submitBtn.classList.toggle('is-loading', on);
-      submitBtn.setAttribute('aria-busy', String(on));
-    };
-
-    const scrollIntoViewIfNeeded = (el, offset = 140) => {
-      const r = el.getBoundingClientRect();
-      if (r.top < 80 || r.bottom > window.innerHeight - 40) smooth.to(r.top + window.scrollY - offset);
-    };
-
-    const collect = () => {
-      const data = new FormData(formEl);
+    const summary = $('[data-demo-summary]', successEl);
+    submitBtn.addEventListener('click', () => {
+      const service = $('input[name="service"]:checked', formEl);
       const date = $('input[name="date"]:checked', formEl);
-      return {
-        name: nameInput.value.trim(),
-        phone: phoneInput.value,
-        service: data.get('service') || 'не выбрана',
-        master: data.get('master') || 'любой свободный',
-        date: date ? date.dataset.human : 'не выбрана',
-        time: data.get('time') || 'не выбрано',
-        comment: String(data.get('comment') || '').trim(),
-        createdAt: new Date().toISOString(),
-      };
-    };
-
-    formEl.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const results = ['name', 'phone', 'consent'].map(check);
-      if (results.includes(false)) {
-        const first = ['name', 'phone', 'consent'].find(isInvalid);
-        scrollIntoViewIfNeeded(fields[first].box);
-        fields[first].input.focus({ preventScroll: true });
-        submitBtn.classList.remove('is-shake');
-        void submitBtn.offsetWidth;
-        submitBtn.classList.add('is-shake');
-        return;
-      }
-
-      const payload = collect();
-      setLoading(true);
-      if (note) {
-        note.textContent = noteText;
-        note.classList.remove('is-error');
-      }
-      try {
-        await sendBooking(payload);
-        $('[data-success-name]', successEl).textContent = payload.name.split(/\s+/)[0];
-        $('[data-success-phone]', successEl).textContent = payload.phone;
-        formEl.hidden = true;
-        successEl.hidden = false;
-        successEl.focus({ preventScroll: true });
-        scrollIntoViewIfNeeded(card, 120);
-      } catch (err) {
-        console.error(err);
-        if (note) {
-          note.textContent = 'Не удалось отправить заявку. Позвоните нам: +7 (495) 120-45-45';
-          note.classList.add('is-error');
-        }
-      } finally {
-        setLoading(false);
-      }
+      const time = $('input[name="time"]:checked', formEl);
+      summary.textContent = [service?.value, masterSelect?.value, date?.dataset.human, time?.value].filter(Boolean).join(' · ') || 'Можно вернуться и выбрать параметры визита.';
+      formEl.hidden = true;
+      successEl.hidden = false;
+      successEl.focus({ preventScroll: true });
+      if (card) smooth.to(card.getBoundingClientRect().top + window.scrollY - 120);
     });
 
     $('[data-form-again]', successEl).addEventListener('click', () => {
-      formEl.reset();
-      phone.reset();
-      autosize();
-      if (masterSelect) masterSelect.dispatchEvent(new Event('change'));
-      Object.values(fields).forEach((f) => {
-        f.box.classList.remove('is-invalid', 'is-valid');
-        f.input.removeAttribute('aria-invalid');
-      });
+      $$('input[type="radio"]', formEl).forEach((input) => { input.checked = input.defaultChecked; });
+      if (masterSelect) {
+        masterSelect.selectedIndex = 0;
+        masterSelect.dispatchEvent(new Event('change'));
+      }
       successEl.hidden = true;
       formEl.hidden = false;
+      submitBtn.focus({ preventScroll: true });
     });
-
-    submitBtn.addEventListener('animationend', () => submitBtn.classList.remove('is-shake'));
+    submitBtn.disabled = false;
 
     return {
       // Предзаполнение из прайса, карточек мастеров и сертификата
@@ -1304,30 +1042,6 @@
       set(false);
       toggle.addEventListener('click', () => set(!box.classList.contains('is-open')));
     });
-  }
-
-  /* ------------------------------------------------------------------------
-     Карта грузится, только когда до неё почти доскроллили
-     ------------------------------------------------------------------------ */
-  function initMap() {
-    const frame = $('.map__frame');
-    if (!frame || !frame.dataset.src) return;
-    const load = () => {
-      if (frame.getAttribute('src')) return;
-      frame.addEventListener('load', () => frame.classList.add('is-loaded'), { once: true });
-      frame.src = frame.dataset.src;
-    };
-    if (!('IntersectionObserver' in window)) {
-      load();
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        load();
-        io.disconnect();
-      }
-    }, { rootMargin: '600px 0px' });
-    io.observe(frame.closest('.map'));
   }
 
   /* ------------------------------------------------------------------------
@@ -1396,7 +1110,7 @@
     };
 
     const focusTarget = (hash) => {
-      const el = hash === '#booking' ? $('#f-name') : document.getElementById(hash.slice(1));
+      const el = document.getElementById(hash.slice(1));
       if (!el) return;
       if (!el.matches('input, a, button') && !el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
       setTimeout(() => el.focus({ preventScroll: true }), 60);
@@ -1455,7 +1169,6 @@
   safe('accordion', initAccordion);
   safe('pointer effects', initPointerEffects);
   safe('gift teaser', initGiftTeaser);
-  safe('map', initMap);
   safe('mobile cta', initMobileCta);
   safe('scrollspy', initScrollSpy);
   safe('year', () => $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); }));
