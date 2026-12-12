@@ -255,11 +255,11 @@ p { margin: 0 0 14px; }
 .viewer__close { position: sticky; top: 10px; float: right; margin: 10px 10px -54px 0; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); font-size: 24px; line-height: 1; cursor: pointer; }
 
 /* ── Появление при прокрутке ────────────────────────────── */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.is-visible { opacity: 1; transform: none; }
+.reveal.is-visible { animation: reveal-enter .7s var(--ease); }
+@keyframes reveal-enter { from { transform: translateY(12px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal.is-visible { animation: none; }
   .notify { animation: none; }
 }
 
