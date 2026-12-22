@@ -2,7 +2,7 @@
 
 Макет корейского гриль-бара в Гатчине для обсуждения с заказчиком.
 
-Адрес GitHub Pages: https://x1nnon.github.io/portfolio/concepts/kimpab/
+Адрес GitHub Pages: https://x1nnon.ru/concepts/kimpab/
 Сайт работает как статическая страница, сборка не требуется.
 
 ## Что готово
