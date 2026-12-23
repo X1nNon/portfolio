@@ -20,6 +20,9 @@
   const yc = document.querySelector('.yc'), frame = yc?.querySelector('iframe');
   const gate = yc?.querySelector('[data-gate="booking"]'), wait = yc?.querySelector('.yc-wait');
   const mapShell = document.querySelector('.map-shell'), mapFrame = mapShell?.querySelector('iframe');
+  const heading = yc?.querySelector('#yc-h'), hint = yc?.querySelector('.yc-top small');
+  const separate = yc?.querySelector('.yc-fallback a[target="_blank"]');
+  const initialHeading = heading?.textContent, initialHint = hint?.textContent;
   let bookingUrl = '', loadingTimer, expiryTimer, returnFocus;
 
   const allowedURL = (value, kind) => {
@@ -143,7 +146,11 @@
   });
   document.querySelectorAll('[data-yc]').forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !yc) return;
+    if (!allowedURL(link.href, 'booking')) return;
     event.preventDefault(); bookingUrl = link.href;
+    if (heading) heading.textContent = link.dataset.direction || initialHeading;
+    if (hint) hint.textContent = link.dataset.hint || initialHint;
+    if (separate) separate.href = bookingUrl;
     if (!yc.open) yc.showModal();
     if (permitted('booking')) loadBooking(); else applyRestrictions();
   }));
