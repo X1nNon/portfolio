@@ -99,7 +99,8 @@ form.addEventListener("submit", (event) => {
   estimateChat.hidden = true;
   message.hidden = false;
   copyStatus.textContent = "";
-  messageText.focus();
+  messageText.focus({ preventScroll: true });
+  message.scrollIntoView({ block: "nearest" });
 });
 
 copyButton.addEventListener("click", async () => {
@@ -110,7 +111,7 @@ copyButton.addEventListener("click", async () => {
     copyButton.hidden = true;
     messageText.focus();
     messageText.select();
-    copyStatus.textContent = "Скопируйте выделенный текст, затем нажмите «Открыть чат с Сергеем».";
+    copyStatus.textContent = "Скопируйте выделенный текст и нажмите «Открыть чат в MAX».";
     return;
   }
   window.location.assign(estimateChat.href);
@@ -205,10 +206,10 @@ if (menuBtn && siteMenu) {
 }
 
 // Плашка на телефоне (видна только до 760 px, см. styles.css): появляется, когда кнопки
-// первого экрана ушли вверх, и прячется у контактов и подвала, где номер и так на виду.
+// первого экрана ушли вверх, и прячется у готовой заявки, контактов и подвала.
 const mbar = document.querySelector(".mbar");
 const heroActions = document.querySelector(".hero-actions");
-const barStops = [document.querySelector("#contacts"), document.querySelector(".site-footer")].filter(Boolean);
+const barStops = [message, document.querySelector("#contacts"), document.querySelector(".site-footer")].filter(Boolean);
 if (mbar && heroActions) {
   const inView = new Map();
   const updateBar = () => {

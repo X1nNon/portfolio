@@ -67,7 +67,7 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 /* шапка прилипает, поэтому якоря останавливаются ниже неё */
-section[id] { scroll-margin-top: 104px; }
+section[id], #main, .message { scroll-margin-top: 104px; }
 .shell { width: min(1280px, calc(100% - 112px)); margin-inline: auto; }
 .skip-link { position: absolute; z-index: 30; inset: 8px auto auto 8px; padding: .5rem 1rem; background: var(--paper); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
@@ -310,7 +310,7 @@ input[aria-invalid="true"] { border-width: 2px; }
 textarea { resize: vertical; }
 .optional { color: var(--muted); font-weight: 400; }
 form .button { justify-self: start; }
-.message { padding-top: 4px; }
+.message { padding-top: 4px; scroll-margin-bottom: 16px; }
 .message .button { margin-top: 8px; }
 .message p { color: var(--muted); font-size: .88rem; margin-top: 4px; }
 .message p:empty { display: none; }
@@ -381,8 +381,7 @@ form .button { justify-self: start; }
 .machine-text > p { margin-top: 6px; color: var(--muted); }
 .machine-main .machine-text > p { font-size: 1.06rem; }
 .machine .machine-need { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
-.machine-need span { display: block; color: var(--ink); font-size: .82rem; font-weight: 700; }
-.fleet-note { color: var(--muted); font-size: .78rem; margin-top: 14px; }
+.machine-chat { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-underline-offset: .2em; }
 
 /* Контакты. Номера крупными табличками, как адрес на вывеске. Районы - жёлтый указатель,
    как временный знак на дорожных работах: Петербург кольцом посередине, районы по сторонам света. */
@@ -446,12 +445,9 @@ form .button { justify-self: start; }
 .area-map-svg .m-plate-label { fill: var(--signal); font-size: 21px; font-weight: 760; }
 .area-legend { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: .95rem; }
 .area-legend li { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 10px; color: var(--muted); }
-.area-legend strong { color: var(--ink); }
 .sw { width: 22px; height: 16px; margin-top: 3px; border-radius: 3px; }
 .sw-served { background: var(--signal); box-shadow: inset 0 0 0 1.5px var(--on-signal); }
 .sw-other { background: var(--map-other); box-shadow: inset 0 0 0 1px var(--line); }
-.map-credit { color: var(--muted); font-size: .78rem; }
-.map-credit a { color: inherit; }
 
 /* Плашка на телефоне: смета и звонок, пока кнопки первого экрана не видны (app.js) */
 .mbar { display: none; }
@@ -547,6 +543,8 @@ form .button { justify-self: start; }
   .js .nav {
     position: absolute;
     inset: 100% 0 auto;
+    max-height: calc(100dvh - 100% - 1px);
+    overflow-y: auto;
     display: grid;
     justify-content: stretch;
     gap: 0;
@@ -611,7 +609,7 @@ form .button { justify-self: start; }
   .header-phones { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; display: flex; flex-wrap: wrap; gap: 6px 8px; padding: 0 0 10px; }
   .header-phone { flex: 1 0 auto; justify-content: center; }
   .menu-btn { grid-column: 2; grid-row: 1; }
-  section[id] { scroll-margin-top: 148px; }
+  section[id], #main, .message { scroll-margin-top: 148px; }
   .hero h1 { font-size: clamp(2.2rem, 10.1vw, 3.8rem); }
   .machine { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { grid-template-columns: minmax(0, 1fr); }
