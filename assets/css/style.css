@@ -127,7 +127,8 @@ p { text-wrap:pretty }
 .k2.second .wide-shot { aspect-ratio:1.7; top:17% }
 .k2.second .handset img { object-position:center 56% }
 .smile.second .wide-shot { top:18%; aspect-ratio:1.52 }
-.podo .wide-shot { top:17%; width:88%; aspect-ratio:1.47; border-width:.45cqw }
+.podo .wide-shot,.laser .wide-shot { top:17%; width:88%; aspect-ratio:1.47; border-width:.45cqw }
+.laser .handset { aspect-ratio:.479 }
 @media (hover:hover) {
   .art:hover .wide-shot { rotate:2deg; translate:2% -2% }
   .art:hover .handset { rotate:-2deg; translate:-3% -1% }
